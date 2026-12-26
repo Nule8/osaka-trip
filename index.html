@@ -6,7 +6,7 @@ header{background:#bce4eb;border-radius:24px;position:relative;overflow:hidden;h
 @media(max-width:850px){.grid{grid-template-columns:1fr}.art{height:75%;right:-55px}header{height:275px}.copy{padding:30px}}
 @media(max-width:620px){nav{height:60px}nav b{font-size:17px}nav a{font-size:13px;padding:3px}header{height:310px;border-radius:18px}.copy{padding:23px}.art{height:auto;width:115%;right:-5%}.kicker{font-size:11px}h1{font-size:41px;margin:5px 0 10px}.tag{font-size:12px;padding:4px 10px}.grid{margin-top:21px;gap:24px}h2{font-size:21px;margin-bottom:10px}.card{padding:17px;margin-bottom:13px}.timeline li{gap:11px}.item b{font-size:16px}.team{font-size:14px;padding:10px}.team strong{margin-right:6px}}
 @media(min-width:460px) and (max-width:620px){.art{width:95%}}
-.estimate{margin-top:14px;padding:12px 14px;border-radius:12px;background:#f1f6f6;word-break:keep-all}.accent{white-space:nowrap}.item{word-break:keep-all}</style>
+.estimate{margin-top:14px;padding:12px 14px;border-radius:12px;background:#f1f6f6;word-break:keep-all}.accent{white-space:nowrap}.item{word-break:keep-all}.stop{margin-top:14px;padding-top:12px;border-top:1px solid #e8e9e6}.stop b,.stop .link{display:block;margin:0 0 4px;font-size:15px}.stop b{color:#19344d}.stop .link{margin-top:4px}</style>
 <nav><b>OSAKA TRIP</b><div class="row"><a href="#plan">여행 일정</a><a href="#info">항공 · 숙소</a></div></nav>
 <main><header><svg aria-hidden="true" class="art" viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -67,7 +67,14 @@ const plans=[['오사카 도착과 도톤보리',
 ['group','19:00 도톤보리 산책','에비스바시에서 글리코 간판을 배경으로 여섯 명 단체 사진 찍기','Ebisu Bridge Dotonbori Osaka'],
 ['food','19:30 저녁 식사','메뉴 미정'],
 ['moon','21:00 자유시간','원하는 사람끼리 강변 야경을 보거나 숙소로 돌아가 쉬어요.']],
-['두 팀으로 나눠서 여행',['group','3명씩 두 팀으로 이동','2일차에만 적용<div class="team"><strong>A팀</strong>강유빈 · 김유빈 · 김도연</div><div class="team"><strong>B팀</strong>정민기 · 안재훈 · 김태희</div>'],['pin','팀별 일정','미정']],['유니버설 스튜디오 재팬',['pin','USJ 즐기기','유니버설 스튜디오 재팬','Universal Studios Japan'],dinner,['moon','저녁 이후 활동','미정']]]
+['두 팀으로 나눠서 여행',['group','3명씩 두 팀으로 이동','2일차에만 적용<div class="team"><strong>A팀</strong>강유빈 · 김유빈 · 김도연</div><div class="team"><strong>B팀</strong>정민기 · 안재훈 · 김태희</div>'],['pin','A팀 · 오사카성 → 덴덴타운','<em style="margin:0">예상 코스</em><div class="stop"><b>09:30 오사카성</b>공원과 해자를 따라 산책하고 천수각 앞에서 단체 사진 찍기. 내부 관람은 현장에서 결정해요.'+map('大阪城天守閣')+'</div><div class="stop"><b>11:30 닛폰바시로 이동</b>12:30쯤 점심을 먹고 오타로드에서 구경을 시작해요.</div><div class="stop"><b>13:30 덴덴타운 · 오타로드</b>아래 후보 중 두세 곳을 골라 놀고 저녁은 난바에서 먹어요.'+map('日本橋オタロード 大阪')+'</div>'],
+['group','A팀 · 골라 가는 게임 & 굿즈 명소','추천 순서대로 적었어요. 장소를 누르면 지도가 열려요.'+[
+['スーパーポテト オタロード店','슈퍼포테이토 오타로드점','30분 · 옛날 게임팩과 콘솔 사이에서 각자 초등학생 때 제일 좋아했던 게임 찾기.'],
+['アニメイト大阪日本橋','애니메이트 오사카 닛폰바시점','45분 · 애니 굿즈와 만화 구경. 1인 1,000엔 안에서 서로에게 어울리는 굿즈 골라주기.'],
+['タイトーステーション 大阪日本橋店','타이토 스테이션 오사카 닛폰바시점','90분 · 스트리트 파이터 6로 1대1 풀리그! 세 명이 두 판씩 하고 꼴찌가 음료 사기. 동점이면 완간 미드나이트로 재대결.'],
+['eスタジアムなんば本店','e스타디움 난바 본점','선택 · 난바 파크스 1층 e스포츠 매장. 저녁 먹기 전 잠깐 들러 보기. 이벤트가 있으면 이용이 제한될 수 있어요.']
+].map(([q,n,d])=>'<div class="stop">'+map(q).replace('지도 보기',n)+d+'</div>').join('')],
+['pin','B팀 일정','미정']],['유니버설 스튜디오 재팬',['pin','USJ 즐기기','유니버설 스튜디오 재팬','Universal Studios Japan'],dinner,['moon','저녁 이후 활동','미정']]]
 plans.push(['부산으로 돌아가는 날',
 ['bag','05:30 기상 & 짐 정리','여권과 휴대폰, 충전기를 챙기고 방에 두고 가는 물건이 없는지 확인해요.'],
 ['group','05:55 로비 집합','여섯 명 모두 모이면 체크아웃해요.'],
