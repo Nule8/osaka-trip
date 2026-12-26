@@ -20,7 +20,7 @@ header{background:#bce4eb;border-radius:24px;position:relative;overflow:hidden;h
 #spa .roompic{margin:0 0 6px}#spaPrev{left:8px}#spaNext{right:8px}
 #spaCaption{position:absolute;bottom:9px;left:10px;background:#142939d9;color:white;border-radius:15px;font-size:12px;padding:3px 10px;pointer-events:none}
 .item{min-width:0} .dinnerOptions{margin-top:20px;border-top:1px solid #e2e1d9;padding-top:16px}.dinnerOptions h4{margin:0;font-size:18px}.dinnerOptions h4 svg{color:#db482a;margin-right:7px}.dinnerOptions .place{display:block;padding:12px 14px;border-radius:12px;background:#fff6ee;margin-top:9px;word-break:keep-all}.dinnerOptions strong{display:block;font-size:16px}.dinnerOptions span{color:#a44326;font-size:13px}.dinnerOptions small{font-weight:400;font-size:13px}.dinnerOptions .place:hover{background:#ffecdd}
-.dinnerOptions .place{display:block}.dinnerOptions .pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:9px 0 17px}.pair a{display:block;min-width:0}.pair img{display:block;width:100%;aspect-ratio:1.42;object-fit:cover;border-radius:10px}.pair img[alt$="우설 정식"]{object-position:center top}.pair span{display:block;font-size:13px;color:#536171;margin-top:4px;text-align:center}.pair a:hover span{color:#db482a}</style>
+.dinnerOptions .place{display:block}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:9px 0 17px}.pair a{display:block;min-width:0}.pair img{display:block;width:100%;aspect-ratio:1.42;object-fit:cover;border-radius:10px}.pair img[alt$="우설 정식"]{object-position:center top}.pair span{display:block;font-size:13px;color:#536171;margin-top:4px;text-align:center}.pair a:hover span{color:#db482a}</style>
 <nav><b>OSAKA TRIP</b><div class="row"><a href="#plan">여행 일정</a><a href="#prep">필수 항목</a><a href="#info">항공 · 숙소</a></div></nav>
 <main><header><svg aria-hidden="true" class="art" viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -134,7 +134,7 @@ const plans=[['오사카 도착과 도톤보리',
 ['タイトーステーション 大阪日本橋店','타이토 스테이션 오사카 닛폰바시점','90분 · 스트리트 파이터 6로 1대1 풀리그! 세 명이 두 판씩 하고 꼴찌가 음료 사기. 동점이면 완간 미드나이트로 재대결.'],
 ['eスタジアムなんば本店','e스타디움 난바 본점','선택 · 난바 파크스 1층 e스포츠 매장. 저녁 먹기 전 잠깐 들러 보기. 이벤트가 있으면 이용이 제한될 수 있어요.']
 ].map(([q,n,d])=>'<div class="stop">'+map(q).replace('지도 보기',n)+d+'</div>').join('')],
-['pin','B팀 일정','미정']],['유니버설 스튜디오 재팬',['pin','USJ 즐기기','유니버설 스튜디오 재팬','Universal Studios Japan'],dinner,['moon','저녁 이후 활동','미정']]]
+['pin','B팀 일정','미정']],['유니버설 스튜디오 재팬',['pin','USJ 즐기기','유니버설 스튜디오 재팬','Universal Studios Japan'],dinner,['moon','저녁 이후 · 2차','<b>토리키조쿠 도톤보리 나카자점</b><br>나카자 쿠이다오레 빌딩 2층 · 첫날 규카츠집과 같은 층<div class="pair"><a href="https://nakaza-cuidaore.com/wp/wp-content/uploads/2024/12/f03c3fb28c06218ef043fd4ca0c32356.jpg" target="_blank" rel="noreferrer"><img referrerpolicy="no-referrer" src="https://nakaza-cuidaore.com/wp/wp-content/uploads/2024/12/f03c3fb28c06218ef043fd4ca0c32356.jpg" alt="토리키조쿠 도톤보리 나카자점 매장 내부"><span>매장 내부 ↗</span></a><a href="https://nakaza-cuidaore.com/wp/wp-content/uploads/2024/12/67a3bd136d7ae6729c6a1a37f203cba1.jpg" target="_blank" rel="noreferrer"><img referrerpolicy="no-referrer" src="https://nakaza-cuidaore.com/wp/wp-content/uploads/2024/12/67a3bd136d7ae6729c6a1a37f203cba1.jpg" alt="토리키조쿠 도톤보리 나카자점 대표 메뉴 · 닭꼬치"><span>대표 메뉴 · 닭꼬치 ↗</span></a></div><a class="link" href="https://map.torikizoku.co.jp/detail/352/" target="_blank" rel="noopener">매장 안내 · 예약 ↗</a>','鳥貴族 道頓堀中座店 大阪市中央区道頓堀1-7-21 2F']]]
 plans.push(['부산으로 돌아가는 날',
 ['bag','05:30 기상 & 짐 정리','여권과 휴대폰, 충전기를 챙기고 방에 두고 가는 물건이 없는지 확인해요.'],
 ['group','05:55 로비 집합','여섯 명 모두 모이면 체크아웃해요.'],
