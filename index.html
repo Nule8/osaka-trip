@@ -14,6 +14,11 @@ header{background:#bce4eb;border-radius:24px;position:relative;overflow:hidden;h
 #photoNo{position:absolute;right:10px;bottom:9px;background:#142939c9;color:white;border-radius:15px;font:12px Arial;padding:4px 9px}
 .roomName{display:block;font:600 15px/1.45 Arial;letter-spacing:0}
 .credit{font-size:12px;color:#536171;display:inline-block;margin-top:7px}
+#spa{margin-top:22px;padding-top:20px;border-top:1px solid #e2e1d9;scroll-margin-top:16px}
+#spa h3{margin:0}#spa .hours{display:block;color:#176964;font-size:19px;margin:7px 0 1px;font-variant-numeric:tabular-nums}
+#spa .tabs{margin:15px 0 10px}#spa .tabs button{flex:1;padding:6px;font-size:14px}
+#spa .roompic{margin:0 0 6px}#spaPrev{left:8px}#spaNext{right:8px}
+#spaCaption{position:absolute;bottom:9px;left:10px;background:#142939d9;color:white;border-radius:15px;font-size:12px;padding:3px 10px;pointer-events:none}
 </style>
 <nav><b>OSAKA TRIP</b><div class="row"><a href="#plan">여행 일정</a><a href="#prep">필수 항목</a><a href="#info">항공 · 숙소</a></div></nav>
 <main><header><svg aria-hidden="true" class="art" viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg">
@@ -82,6 +87,34 @@ function roomPhoto(step){
 get('prevPic').onclick=()=>roomPhoto(-1)
 get('nextPic').onclick=()=>roomPhoto(1)
 roomPhoto(0)
+const baths=[["https://www.candeohotels.com/en/assets_c/2020/05/14_namba_03_skyspa_03_inside_01_pc_01-thumb-1040x640-6925.jpg", "https://www.candeohotels.com/en/assets_c/2020/05/14_namba_03_skyspa_03_inside_01_pc_02-thumb-1040x640-6926.jpg", "https://www.candeohotels.com/en/assets_c/2020/05/14_namba_03_skyspa_03_inside_01_pc_03-thumb-1040x640-6927.jpg", "https://www.candeohotels.com/en/assets_c/2020/05/14_namba_03_skyspa_03_inside_01_pc_04-thumb-1040x640-6928.jpg", "https://www.candeohotels.com/en/assets_c/2020/05/14_namba_03_skyspa_03_inside_01_pc_05-thumb-1040x640-6929.jpg"], ["https://www.candeohotels.com/en/assets_c/2020/05/14_namba_03_skyspa_02_outside_01_pc_01-thumb-1040x640-6915.jpg", "https://www.candeohotels.com/en/assets_c/2020/05/14_namba_03_skyspa_02_outside_01_pc_02-thumb-1040x640-6916.jpg", "https://www.candeohotels.com/en/assets_c/2020/05/14_namba_03_skyspa_02_outside_01_pc_03-thumb-1040x640-6917.jpg", "https://www.candeohotels.com/en/assets_c/2020/05/14_namba_03_skyspa_02_outside_01_pc_04-thumb-1040x640-6918.jpg", "https://www.candeohotels.com/en/assets_c/2020/05/14_namba_03_skyspa_02_outside_01_pc_05-thumb-1040x640-6919.jpg"]]
+get('stay').insertAdjacentHTML('beforeend',`<section id="spa">
+<div class="row"><h3>스카이스파</h3><em>투숙객 무료</em></div>
+<strong class="hours">15:00 ~ 다음 날 11:00</strong>
+<small>대욕장과 노천탕 모두 이용 가능해요.<br>새벽 02:00~06:00에는 사우나만 쉬어요.</small>
+<div class="tabs"><button id="inside">실내 대욕장</button><button id="outside">옥상 노천탕</button></div>
+<div class="roompic" role="group" aria-label="스카이스파 사진">
+<a id="spaFull" target="_blank" rel="noopener noreferrer"><img id="spaPic" referrerpolicy="no-referrer" alt="실내 대욕장"></a>
+<button id="spaPrev" aria-label="이전 스파 사진">‹</button><button id="spaNext" aria-label="다음 스파 사진">›</button>
+<span id="spaCaption" aria-live="polite"></span></div>
+<small>객실에서 수건을 챙겨 가세요.</small>
+<a class="credit" href="https://www.candeohotels.com/en/osaka-namba/skyspa/" target="_blank" rel="noopener">스파 사진 © CANDEO HOTELS · 이용 안내 ↗</a></section>`)
+let bathType=0,bathIndex=0
+function bathPhoto(type,n){
+ bathType=type
+ const photos=baths[type]
+ bathIndex=(n+photos.length)%photos.length
+ const caption=(type?([2,4].includes(bathIndex)?'여성 노천탕':'남성 노천탕'):'실내 대욕장')+' · '+(bathIndex+1)+' / '+photos.length
+ get('inside').setAttribute('aria-pressed',type===0)
+ get('outside').setAttribute('aria-pressed',type===1)
+ get('spaCaption').textContent=get('spaPic').alt=caption
+ get('spaFull').href=get('spaPic').src=photos[bathIndex]
+}
+get('inside').onclick=()=>bathPhoto(0,0)
+get('outside').onclick=()=>bathPhoto(1,0)
+get('spaPrev').onclick=()=>bathPhoto(bathType,bathIndex-1)
+get('spaNext').onclick=()=>bathPhoto(bathType,bathIndex+1)
+bathPhoto(0,0)
 const dinner=['food','저녁 식사','메뉴 미정']
 const trainLink='<a class="link" href="https://www.nankai.co.jp/kr_railway/access-timetable" target="_blank" rel="noopener">난카이 시간표 확인 ↗</a>'
 const plans=[['오사카 도착과 도톤보리',
