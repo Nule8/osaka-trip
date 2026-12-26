@@ -19,7 +19,7 @@ header{background:#bce4eb;border-radius:24px;position:relative;overflow:hidden;h
 #spa .tabs{margin:15px 0 10px}#spa .tabs button{flex:1;padding:6px;font-size:14px}
 #spa .roompic{margin:0 0 6px}#spaPrev{left:8px}#spaNext{right:8px}
 #spaCaption{position:absolute;bottom:9px;left:10px;background:#142939d9;color:white;border-radius:15px;font-size:12px;padding:3px 10px;pointer-events:none}
-</style>
+.item{min-width:0}</style>
 <nav><b>OSAKA TRIP</b><div class="row"><a href="#plan">여행 일정</a><a href="#prep">필수 항목</a><a href="#info">항공 · 숙소</a></div></nav>
 <main><header><svg aria-hidden="true" class="art" viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -124,7 +124,7 @@ const plans=[['오사카 도착과 도톤보리',
 ['pin','17:15쯤 난바로 출발','난카이 공항급행으로 약 45분. 난바역에서 내려 숙소까지 걸어가요.'+trainLink],
 ['hotel','18:30 체크인 & 짐 정리',hotel,hotel],
 ['group','19:00 도톤보리 산책','에비스바시에서 글리코 간판을 배경으로 여섯 명 단체 사진 찍기','Ebisu Bridge Dotonbori Osaka'],
-['food','19:30 규카츠 저녁 · 교토 카츠규','도톤보리 나카자 쿠이다오레 빌딩 2층<br>6명 현장 방문 · 한 테이블이 어려우면 가까운 두 테이블로 요청해요.','牛カツ京都勝牛 道頓堀中座くいだおれビル店 大阪市中央区道頓堀1-7-21 2F'],
+['food','19:30 규카츠 저녁 · 교토 카츠규','도톤보리 나카자 쿠이다오레 빌딩 2층<br>6명 현장 방문 · 따로따로 앉기<a href="https://nakaza-cuidaore.com/wp/wp-content/uploads/2024/12/f791d19b7b2e1e0ad58c904890e2b1dd.jpg" target="_blank" rel="noreferrer"><img alt="교토 카츠규 등심 규카츠 정식" src="https://nakaza-cuidaore.com/wp/wp-content/uploads/2024/12/f791d19b7b2e1e0ad58c904890e2b1dd.jpg" referrerpolicy="no-referrer" style="display:block;width:100%;max-width:440px;border-radius:13px;margin-top:12px"></a><a class="credit" href="https://nakaza-cuidaore.com/shop/gyukatsu-kyotokatsugyu/" target="_blank" rel="noopener">등심 규카츠 정식 · 매장 공식 사진 ↗</a>','牛カツ京都勝牛 道頓堀中座くいだおれビル店 大阪市中央区道頓堀1-7-21 2F'],
 ['moon','21:00 자유시간','원하는 사람끼리 강변 야경을 보거나 숙소로 돌아가 쉬어요.']],
 ['두 팀으로 나눠서 여행',['pin','오사카성 → 덴덴타운','<em style="margin:0">예상 코스</em><div class="stop"><b>09:30 오사카성</b>공원과 해자를 따라 산책하고 천수각 앞에서 단체 사진 찍기. 내부 관람은 현장에서 결정해요.'+map('大阪城天守閣')+'</div><div class="stop"><b>11:30 닛폰바시로 이동</b>12:30쯤 점심을 먹고 오타로드에서 구경을 시작해요.</div><div class="stop"><b>13:30 덴덴타운 · 오타로드</b>아래 후보 중 두세 곳을 골라 놀고 저녁은 난바에서 먹어요.'+map('日本橋オタロード 大阪')+'</div>'],
 ['group','골라 가는 게임 & 굿즈 명소','추천 순서대로 적었어요. 장소를 누르면 지도가 열려요.'+[
