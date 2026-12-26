@@ -116,6 +116,7 @@ get('outside').onclick=()=>bathPhoto(1,0)
 get('spaPrev').onclick=()=>bathPhoto(bathType,bathIndex-1)
 get('spaNext').onclick=()=>bathPhoto(bathType,bathIndex+1)
 bathPhoto(0,0)
+const walk=(name,place)=>map(place).replace('지도 보기',name)
 const dinner=['food','저녁 식사','메뉴 미정']
 const trainLink='<a class="link" href="https://www.nankai.co.jp/kr_railway/access-timetable" target="_blank" rel="noopener">난카이 시간표 확인 ↗</a>'
 const plans=[['오사카 도착과 도톤보리',
@@ -124,9 +125,9 @@ const plans=[['오사카 도착과 도톤보리',
 ['bag','15:50 간사이공항 도착','입국 심사와 수하물 수령 후 난카이 간사이공항역으로 이동'],
 ['pin','17:15쯤 난바로 출발','난카이 공항급행으로 약 45분. 난바역에서 내려 숙소까지 걸어가요.'+trainLink],
 ['hotel','18:30 체크인 & 짐 정리',hotel,hotel],
-['group','19:00 도톤보리 산책','에비스바시에서 글리코 간판을 배경으로 여섯 명 단체 사진 찍기','Ebisu Bridge Dotonbori Osaka'],
+['group','19:00 도톤보리 산책','저녁 먹으러 가는 길에 들를 곳'+walk('① 에비스바시 · 글리코 간판','戎橋 大阪')+'글리코 러닝맨 포즈로 여섯 명 단체 사진 찍기.'+walk('② 가니도라쿠 본점','かに道楽 道頓堀本店')+'움직이는 대형 게 간판을 지나 도톤보리 거리를 따라 걸어요.'+walk('③ 쿠이다오레 타로','くいだおれ太郎 中座くいだおれビル')+'북 치는 인형을 찾으면 도착! 이 건물 2층이 저녁 먹을 곳이에요.'],
 ['food','19:30 규카츠 저녁 · 교토 카츠규','도톤보리 나카자 쿠이다오레 빌딩 2층<br>6명 현장 방문 · 따로따로 앉기<span style="display:grid;grid-template-columns:3fr 2fr;gap:6px;margin-top:12px"><a href="https://storage.googleapis.com/studio-cms-assets/projects/BRO3lDkjqD/s-1674x941_v-fms_webp_bf1e5749-d7a2-4bef-a20b-bf767f3d7b70.jpg" target="_blank" rel="noreferrer"><img alt="교토 카츠규 도톤보리점 입구" src="https://storage.googleapis.com/studio-cms-assets/projects/BRO3lDkjqD/s-1674x941_v-fms_webp_bf1e5749-d7a2-4bef-a20b-bf767f3d7b70.jpg" referrerpolicy="no-referrer" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:10px"></a><a href="https://storage.googleapis.com/studio-cms-assets/projects/BRO3lDkjqD/s-1920x1280_v-frms_webp_db9a0f6e-e711-4a1e-80d5-03209f9bbf38.jpg" target="_blank" rel="noreferrer"><img alt="교토 카츠규 도톤보리점 내부" src="https://storage.googleapis.com/studio-cms-assets/projects/BRO3lDkjqD/s-1920x1280_v-frms_webp_db9a0f6e-e711-4a1e-80d5-03209f9bbf38.jpg" referrerpolicy="no-referrer" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:10px"></a></span><a class="credit" href="https://gyukatsu-kyotokatsugyu.com/store/doutonbori-namba-nakazacuidaore" target="_blank" rel="noopener">도톤보리점 입구와 내부 · 공식 매장 안내 ↗</a><a href="https://nakaza-cuidaore.com/wp/wp-content/uploads/2024/12/f791d19b7b2e1e0ad58c904890e2b1dd.jpg" target="_blank" rel="noreferrer"><img alt="교토 카츠규 등심 규카츠 정식" src="https://nakaza-cuidaore.com/wp/wp-content/uploads/2024/12/f791d19b7b2e1e0ad58c904890e2b1dd.jpg" referrerpolicy="no-referrer" style="display:block;width:100%;border-radius:10px;margin-top:12px"></a><a class="credit" href="https://nakaza-cuidaore.com/shop/gyukatsu-kyotokatsugyu/" target="_blank" rel="noopener">등심 규카츠 정식 · 메뉴 보기 ↗</a>','牛カツ京都勝牛 道頓堀中座くいだおれビル店 大阪市中央区道頓堀1-7-21 2F'],
-['moon','21:00 자유시간','원하는 사람끼리 강변 야경을 보거나 숙소로 돌아가 쉬어요.']],
+['moon','21:00 자유시간','식후 산책은 원하는 사람끼리 골라 가요.'+walk('호젠지 요코초','法善寺横丁 大阪')+'붉은 등불이 켜진 좁은 돌길을 따라 골목 구경하기.'+walk('톤보리 리버워크','とんぼりリバーウォーク 大阪')+'강변으로 내려가 네온사인 야경을 보며 닛폰바시 다리 쪽으로 걷기.']],
 ['두 팀으로 나눠서 여행',['pin','오사카성 → 덴덴타운','<em style="margin:0">예상 코스</em><div class="stop"><b>09:30 오사카성</b>공원과 해자를 따라 산책하고 천수각 앞에서 단체 사진 찍기. 내부 관람은 현장에서 결정해요.'+map('大阪城天守閣')+'</div><div class="stop"><b>11:30 닛폰바시로 이동</b>닛폰바시에서 점심 식사 · 메뉴 미정</div><div class="stop"><b>13:30 덴덴타운 · 오타로드</b>아래 후보 중 두세 곳을 골라 놀고 저녁은 난바에서 먹어요.'+map('日本橋オタロード 大阪')+'</div>'],
 ['group','골라 가는 게임 & 굿즈 명소','추천 순서대로 적었어요. 장소를 누르면 지도가 열려요.'+[
 ['スーパーポテト オタロード店','슈퍼포테이토 오타로드점','30분 · 옛날 게임팩과 콘솔 사이에서 각자 초등학생 때 제일 좋아했던 게임 찾기.'],
