@@ -114,6 +114,9 @@ const parksDinner=['food','저녁 식사 · 난바 파크스 레스토랑',
  '<div class="lunchLinks"><a class="link" href="https://nambaparks.com/floor/map6" target="_blank" rel="noopener">6층 식당 지도 ↗</a><a class="link" href="https://nambaparks.com/floor/map7" target="_blank" rel="noopener">7층 식당 지도 ↗</a></div>'+
  '<div class="stop"><b>후보 · 6층 숯불 야키토리 곤베에</b>닭꼬치가 먹고 싶다면 7~8인용 개인실이 비어 있는지 확인해요.<div class="lunchLinks"><a class="link" href="https://nambaparks.com/shopresearch/180" target="_blank" rel="noopener">매장 안내 ↗</a><a class="link" href="https://tabelog.com/osaka/A2701/A270202/27095260/table/" target="_blank" rel="noopener">좌석 사진 · 예약 ↗</a></div></div>']
 const trainLink='<a class="link" href="https://www.nankai.co.jp/kr_railway/access-timetable" target="_blank" rel="noopener">난카이 시간표 확인 ↗</a>'
+const ebisu='恵美須町駅 1-B出口 大阪市浪速区日本橋'
+const rapitLinks=trainLink+'<a class="link" href="https://www.nankai.co.jp/kr_railway/ticket/rapit" target="_blank" rel="noopener">라피트 지정석 · 디지털 티켓 안내 ↗</a>'
+const metroLink=back=>'<a class="link" target="_blank" rel="noopener" href="https://kensaku.osakametro.co.jp/timetable/'+(back?'subway/dia/station/25851/1024/1':'ja/subway/dia/station/26059/1024/2/')+'">사카이스지선 시간표 · '+(back?'평일':'일요일')+' ↗</a>'
 const delayGuide=`<details class="delay">
 <summary>18시 이후 열차라면 · 식당 연락 방법</summary>
 <p>19:45에 예약했다면 출발 전에 도착 예상 시간을 확인해요. 늦을 것 같으면 바로 전화해서 20:15로 옮길 수 있는지 물어보세요.</p>
@@ -129,9 +132,10 @@ const plans=[['난바에서 규카츠 먹고 도톤보리 산책',
 ['plane','14:20 부산 출발','이스타항공 · 비행시간 1시간 30분'],
 ['bag','15:50 간사이공항 도착','정시 도착 기준으로 비행기에서 내려 입국 심사, 짐 찾기, 세관 통과까지 60~90분을 잡았어요.'],
 ['group','16:50~17:20 입국장 집합','세관을 나와 도착 로비에서 일곱 명이 모여요. 난카이 간사이공항역까지 이동하고 표를 사는 데 15~20분 정도 잡아요.'],
-['pin','17:39 난카이 공항급행 탑승 목표','난바까지 약 45분이에요. 일찍 모이면 17:26, 늦어지면 17:56 열차를 이용해요. 주말 시간표 기준이라 당일 전광판을 확인해요.'+trainLink, null, delayGuide],
-['pin','18:25쯤 난카이 난바역 도착','짐을 들고 호텔까지 천천히 걸어서 약 15~20분.'+directions('난바역 → 숙소 도보 길찾기','Nankai Namba Station Osaka',hotelMap)],
-['hotel','18:45 체크인 & 짐 정리',hotel+'<br>두 방에 짐을 풀고 잠깐 쉬어요. 17:56 열차를 탔다면 19시쯤 도착하니 짐만 먼저 놓고 출발해요.',hotelMap],
+['pin','17:35 간사이공항 → 덴가차야','난카이 라피트 난바행을 타고 <strong>덴가차야(天下茶屋)에서 내려요.</strong> 일곱 명의 지정석을 확인하고, 입국이 늦어지면 18:05 라피트의 빈자리를 확인해요.'+rapitLinks,null,delayGuide],
+['pin','18:08 덴가차야 도착 · 지하철 환승','난카이 개찰구를 나와 오사카 메트로 사카이스지선(堺筋線, K) 표지를 따라가요. 지하철은 별도 결제해요.<br><br><strong>18:19 또는 18:24 출발 목표</strong><br>덴가차야(K20) → 도부쓰엔마에(K19) → 에비스초(K18) · 두 정거장, 약 4분'+metroLink(false)],
+['pin','18:25쯤 에비스초역 도착','북쪽 개찰구로 나가요. 1-B 출구에서 호텔까지 도보 약 1분이에요. 캐리어가 있으면 오사카 메트로 에비스초 빌딩 쪽 엘리베이터를 이용해요.'+directions('에비스초역 → 숙소 도보 길찾기',ebisu,hotelMap)],
+['hotel','18:35쯤 체크인 & 짐 정리',hotel+'<br>두 방에 짐을 풀고 잠깐 쉬어요. 18:05 라피트를 탔다면 짐만 놓고 저녁 먹으러 출발해요.',hotelMap],
 ['pin','19:15 숙소 출발','교토 카츠규 난바역전점까지 걸어서 약 15~20분. 일곱 명 모두 로비에서 만나요.'+directions('숙소 → 규카츠집 도보 길찾기',hotelMap,restaurant)],
 ['food','19:45 저녁 · 교토 카츠규 난바역전점',
  '미후네 난바 빌딩 1층 · 등심 규카츠 정식<br>7명 테이블석 예약 예정 · 이용 시간 1시간<br>한 테이블이 어려우면 바로 옆 자리로 요청해요.<br>예약 시각부터 15분간 연락이 닿지 않으면 취소될 수 있어요. 늦기 전에 <a href="tel:+81667328490">매장에 전화하기 ↗</a><br>'+
@@ -166,9 +170,11 @@ parksVisit,parksDinner,
 plans.push(['부산으로 돌아가는 날',
 ['bag','05:30 기상 & 짐 정리','여권과 휴대폰, 충전기를 챙기고 방에 두고 가는 물건이 없는지 확인해요.'],
 ['group','05:55 로비 집합','일곱 명 모두 모이면 체크아웃해요.'],
-['pin','06:00 숙소 출발','난카이 난바역까지 도보 이동과 승차권 구입에 30분 정도 잡았어요.'+directions('숙소 → 난바역 도보 길찾기',hotelMap,'Nankai Namba Station Osaka')],
-['pin','06:30쯤 공항으로 출발','간사이공항행 공항급행 탑승. 열차가 늦어지면 다음 출발편의 도착 시간을 확인해요.'+trainLink],
-['bag','07:30까지 공항 도착 목표','이스타항공 카운터에서 짐을 부치고 보안 검색과 출국 심사를 마쳐요.'],
+['pin','06:00 숙소 → 에비스초역','1-B 출구 쪽으로 걸어가요. 캐리어가 있으면 오사카 메트로 에비스초 빌딩의 엘리베이터로 내려가 북쪽 개찰구로 들어가요.'+directions('숙소 → 에비스초역 도보 길찾기',hotelMap,ebisu)],
+['pin','06:10 사카이스지선 탑승','덴가차야(天下茶屋)행을 타요.<br>에비스초(K18) → 도부쓰엔마에(K19) → 덴가차야(K20) · 두 정거장, 약 4분'+metroLink(true)],
+['group','06:14쯤 덴가차야 도착 · 라피트 환승','지하철 개찰구를 나와 난카이 전철(南海電鉄) 표지를 따라가요. 일곱 명이 모두 모이면 간사이공항행 승강장과 지정석을 확인해요.'],
+['pin','06:34 덴가차야 → 간사이공항','난카이 라피트로 약 34분 걸려요. 전날 저녁에 7명 좌석과 출발 시각을 확인해 두세요.'+rapitLinks],
+['bag','07:08 간사이공항역 도착 예정','07:30까지 출국장에 도착하는 게 목표예요. 이스타항공 카운터에서 짐을 부치고 보안 검색과 출국 심사를 마쳐요.'],
 ['food','09:00 아침 식사 & 쇼핑','수속이 끝나고 시간이 남으면 가볍게 아침을 먹어요.'],
 ['group','10:00 탑승구 집합','탑승권과 전광판에서 실제 탑승 시간과 게이트를 확인하고, 안내가 더 이르면 그에 맞춰 모여요.'],
 ['plane','10:50 오사카 출발','간사이공항 → 김해공항 · 이스타항공'],
