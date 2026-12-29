@@ -183,7 +183,7 @@ const tabs=document.querySelector('.tabs')
 function timeline(items){return '<ol class="timeline">'+items.map(([k,t,s,q,extra])=>'<li><div class="circle">'+icon(k)+'</div><div class="item"><b>'+t+'</b>'+(s.endsWith('미정')?'<em>'+s+'</em>':'<div><small>'+s+'</small></div>')+(q?map(q):'')+(extra||'')+'</div></li>').join('')+'</ol>'}
 const lunchOptions=`<section class="dinnerOptions" aria-label="2일차 점심">
 <h4>${icon('food')}12:30 점심 · 초밥 <small style="display:inline">예상 시간</small></h4>
-<p>스시로에 먼저 가요. 7명 자리가 없거나 대기가 길면 가까운 난바스시로 이동해요.</p>
+<p>스시로가 1순위예요. 오마카세로 정하면 스시 우라라에 7명이 함께 앉을 개인룸을 미리 요청해요.</p>
 <div class="place">
 <span>1순위 · 회전초밥</span>
 <strong>스시로 센니치마에점</strong>
@@ -193,12 +193,12 @@ const lunchOptions=`<section class="dinnerOptions" aria-label="2일차 점심">
 </div>
 <div class="pair"><a href="https://tblg.k-img.com/restaurant/images/Rvw/366169/640x640_rect_504d9fc51161a8351429b5fc9b8bf46b.jpg" target="_blank" rel="noreferrer"><img referrerpolicy="no-referrer" src="https://tblg.k-img.com/restaurant/images/Rvw/366169/640x640_rect_504d9fc51161a8351429b5fc9b8bf46b.jpg" alt="스시로 센니치마에점 매장 외관"><span>매장 외관 ↗</span></a><a href="https://tblg.k-img.com/restaurant/images/Rvw/348389/640x640_rect_f509102fd56951117487fc2464b074e4.jpg" target="_blank" rel="noreferrer"><img referrerpolicy="no-referrer" src="https://tblg.k-img.com/restaurant/images/Rvw/348389/640x640_rect_f509102fd56951117487fc2464b074e4.jpg" alt="스시로 센니치마에점 초밥 메뉴"><span>초밥 메뉴 ↗</span></a></div>
 <div class="place">
-<span>2순위 · 초밥 정식</span>
-<strong>난바스시 (なんば寿し)</strong>
-<small>가와치야 빌딩 · 난바 센니치마에 12-4<br>7명이 함께 앉을 수 있도록 2층 테이블을 붙여 달라고 요청해요.</small>
-<div class="lunchLinks">${map('寿司割烹 なんば寿し 大阪市中央区難波千日前12-4 河内屋ビル')}
-<a class="link" href="https://www.hotpepper.jp/strJ004745109/lunch/" target="_blank" rel="noopener">점심 메뉴 ↗</a>
-<a class="link" href="https://www.hotpepper.jp/strJ004745109/course_cnod41/" target="_blank" rel="noopener">좌석 예약 ↗</a></div>
+<span>2순위 · 스시 오마카세</span>
+<strong>스시 우라라 (難波 すし麗)</strong>
+<small>난바역 도보 2분 · 난바 3-4-13, 6층<br>평일 점심 13품 · 1인 6,600엔(서비스료 10% 포함)<br>8인용 개인룸(完全個室) 예약 가능 여부 확인<br>코스는 약 90분으로 잡고 덴덴타운은 14시 이후로 조정해요.</small>
+<div class="lunchLinks">${map('難波 すし麗 大阪市中央区難波3-4-13 味わいばしビル 6F-1A')}
+<a class="link" href="https://tabelog.com/osaka/A2701/A270202/27147132/table/" target="_blank" rel="noopener">개인룸 확인 · 예약 ↗</a>
+<a class="link" href="https://tabelog.com/osaka/A2701/A270202/27147132/party/270576799" target="_blank" rel="noopener">점심 코스 예약 ↗</a></div>
 </div></section>`
 const dinnerOptions=`<section class="dinnerOptions" aria-label="2일차 저녁">
 <h4>${icon('food')}19:00 저녁 <small style="display:inline">예상 시간</small></h4>
