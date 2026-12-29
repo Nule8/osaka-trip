@@ -114,15 +114,25 @@ roomPhoto(0)
 get('stay').insertAdjacentHTML('beforeend','<div class="stop"><b>연박 중 수건과 청소</b><p>수건 교체와 쓰레기 수거는 프런트에 요청해요. 객실 청소는 유료이며 전날 저녁 8시까지 신청해요.</p><a class="credit" href="https://www.ikyu.com/00051286/11008236/10188157/" target="_blank" rel="noopener">이용 안내 ↗</a></div>')
 const walk=(name,place)=>map(place).replace('지도 보기',name)
 const parks='なんばパークス 大阪市浪速区難波中2-10-70'
-const parksVisit=['pin','난바 파크스 · 쇼핑과 정원 산책',
- 'USJ와 교토 투어를 마친 뒤 난바 파크스에서 만나요. 호텔에서 걸어서 약 10분이에요.'+
+const rakuStop='3-17 Souemoncho Chuo Ward Osaka 542-0084'
+const rakuTour=['pin','② 라쿠투어 · 아마노하시다테와 이네후나야',
+ '2월 23일(화) · 한국인 가이드와 함께하는 북교토 버스투어<br>'+
+ '<a class="booking" href="https://experiences.myrealtrip.com/products/3153608" target="_blank" rel="noopener">라쿠투어 예약하기 ↗</a>'+
+ '<div class="stop"><b>06:45 랜도르 호텔 출발</b>사카이스지 큰길을 따라 북쪽으로 걸어요. 닛폰바시역 2번 출구를 지나 다리를 건너면 집결지예요.<br>도보 1.4km · 약 20분 · 07:05 도착 목표<br>'+
+ directions('호텔 → 집결지 도보 길찾기','Randor Hotel Namba Osaka Suites',rakuStop)+'</div>'+
+ '<div class="stop"><b>07:20 가이드 미팅 · 07:30 버스 출발</b>츠루동탄 소에몬초점 앞에서 라쿠투어 빨간 피켓을 찾아요.<br>つるとんたん 宗右衛門町店 · 大阪市中央区宗右衛門町3-17<br>'+map(rakuStop).replace('지도 보기','집결지 지도')+'</div>'+
+ '<div class="stop"><b>아마노하시다테 → 이네후나야</b>아마노하시다테 관광과 자유 점심 약 3시간<br>이네후나야 수상가옥 마을 산책 약 1시간 20분<br>점심·뷰랜드 이용권·유람선 승선권 별도</div>'+
+ '<div class="stop"><b>18:00~18:30 츠루동탄 앞 하차 예정</b>교통과 날씨에 따라 늦어질 수 있어요. 하차 후 난바 파크스로 바로 이동해요.<br>'+directions('하차 지점 → 난바 파크스 도보 길찾기',rakuStop,parks)+'</div>'+
+ '<details class="delay"><summary>예약과 탑승 안내</summary><p>전체 신청자가 10명 미만이면 취소될 수 있어요. 출발 확정 안내를 확인하고 당일에는 예약 확정 알림을 준비해요. 버스 좌석은 선착순이에요.</p></details>']
+const parksVisit=['pin','18:50 난바 파크스 · 쇼핑과 정원 산책',
+ 'USJ 팀과 북교토 팀이 난바 파크스에서 만나요. 도착 시각은 각자 단톡방에 알려주세요.<br>'+
  directions('랜도르 호텔 → 난바 파크스',hotelMap,parks)+
  '<div class="stop"><b>저녁 전 자유시간</b>옷과 잡화를 구경하거나 파크스 가든에서 가볍게 산책해요. 늦게 도착하는 팀은 식당으로 바로 와요.<br>쇼핑 매장 11:00~21:00 · 일부 매장 제외</div>'+
  '<div class="pair"><a href="https://nambaparks.com/garden/about" target="_blank" rel="noopener"><img src="https://nambaparks.com/assets/images/pages/garden/about/about-1.jpg" referrerpolicy="no-referrer" alt="파크스 가든" onerror="this.hidden=true"><span>파크스 가든 안내 ↗</span></a><a href="https://nambaparks.com/access" target="_blank" rel="noopener"><img src="https://nambaparks.com/assets/images/pages/garden/about/about-4.jpg" referrerpolicy="no-referrer" alt="난바 파크스 전경" onerror="this.hidden=true"><span>위치와 영업시간 ↗</span></a></div>',parks]
-const parksDinner=['food','저녁 식사 · 난바 파크스 레스토랑',
+const parksDinner=['food','19:30 저녁 식사 · 난바 파크스 레스토랑',
  '6층과 7층 식당가에서 일곱 명이 함께 앉을 수 있는 곳을 골라요. 먼저 도착한 팀이 대기 시간과 좌석을 확인하고 식당 이름과 층을 단톡방에 공유해요.'+
  '<div class="lunchLinks"><a class="link" href="https://nambaparks.com/floor/map6" target="_blank" rel="noopener">6층 식당 지도 ↗</a><a class="link" href="https://nambaparks.com/floor/map7" target="_blank" rel="noopener">7층 식당 지도 ↗</a></div>'+
- '<div class="stop"><b>후보 · 6층 숯불 야키토리 곤베에</b>닭꼬치가 먹고 싶다면 7~8인용 개인실이 비어 있는지 확인해요.<div class="lunchLinks"><a class="link" href="https://nambaparks.com/shopresearch/180" target="_blank" rel="noopener">매장 안내 ↗</a><a class="link" href="https://tabelog.com/osaka/A2701/A270202/27095260/table/" target="_blank" rel="noopener">좌석 사진 · 예약 ↗</a></div></div>']
+ '<div class="stop"><b>후보 · 6층 숯불 야키토리 곤베에</b>닭꼬치가 먹고 싶다면 7~8인용 개인실이 비어 있는지 확인해요.<div class="lunchLinks"><a class="link" href="https://nambaparks.com/shopresearch/180" target="_blank" rel="noopener">매장 안내 ↗</a><a class="link" href="https://tabelog.com/osaka/A2701/A270202/27095260/table/" target="_blank" rel="noopener">좌석 사진 · 예약 ↗</a></div></div><div class="stop"><b>20:30 도톤보리로 출발</b>저녁을 마치고 토리키조쿠까지 함께 걸어가요.</div>']
 const trainLink='<a class="link" href="https://www.nankai.co.jp/kr_railway/access-timetable" target="_blank" rel="noopener">난카이 시간표 확인 ↗</a>'
 const ebisu='恵美須町駅 1-B出口 大阪市浪速区日本橋'
 const rapitLinks=trainLink+'<a class="link" href="https://www.nankai.co.jp/kr_railway/ticket/rapit" target="_blank" rel="noopener">라피트 지정석 · 디지털 티켓 안내 ↗</a>'
@@ -172,9 +182,9 @@ const plans=[['난바에서 규카츠 먹고 도톤보리 산책',
 ['心斎橋筋商店街 大阪','신사이바시 상점가','45분 · 아케이드를 따라 걸으며 옷·운동화·잡화 구경.']
 ].map(([q,n,d])=>'<div class="stop">'+map(q).replace('지도 보기',n)+d+'</div>').join('')],
 ['group','우메다 액티비티 · 선택','시간에 맞춰 골라 가기<div class="stop"><b>우메다 배팅돔</b>실내 야구 배팅장 · 구속 70~150km/h<br>1회 20구 · 횟수권은 회당 요금이 더 저렴해요.<br>1회 500엔 · 3회 1,300엔 · 7회 2,200엔<br>12회 3,300엔 · 20회 5,000엔<a class="link" href="https://www.daitoyo.co.jp/business/amusement/batting/" target="_blank" rel="noopener">요금·영업시간 ↗</a>'+map('梅田バッティングドーム 大阪')+'</div><div class="stop"><b>우메다 아이스링크 츠룬츠룬</b><em>겨울 한정 · 2026.11.21~2027.02.23</em><br>그랜드 프론트 오사카 우메키타 광장<br>성인 2,200엔 · 스케이트 대여 포함 · 장갑 필수<br>마지막 입장 20:30 · 21:00 종료 · 1월 1일 휴장<a class="link" href="https://www.mbs.jp/skate-rink/" target="_blank" rel="noopener">운영일·이용 안내 ↗</a>'+map('Grand Front Osaka Umekita Plaza')+'</div>'],
-['moon','우메다 스카이 빌딩','공중정원 전망대에서 오사카 야경 보기.<br>마지막 입장 22:00 · 운영 종료 22:30<br><a class="link" target="_blank" rel="noopener" href="https://www.skybldg.co.jp/observatory/information/">운영시간·입장권 ↗</a>','梅田スカイビル 空中庭園展望台']],['USJ 또는 교토 북부 투어 → 난바 파크스 쇼핑과 저녁',
+['moon','우메다 스카이 빌딩','공중정원 전망대에서 오사카 야경 보기.<br>마지막 입장 22:00 · 운영 종료 22:30<br><a class="link" target="_blank" rel="noopener" href="https://www.skybldg.co.jp/observatory/information/">운영시간·입장권 ↗</a>','梅田スカイビル 空中庭園展望台']],['USJ 또는 북교토 라쿠투어 → 난바 파크스 쇼핑과 저녁',
 ['ticket','① USJ · 익스프레스 패스','유니버설 스튜디오 재팬에서 원하는 어트랙션 대기 시간 줄이기. 패스별 대상 어트랙션과 지정 시간 확인.<br><strong>파크 입장권(스튜디오 패스)은 별도 구매</strong><br><a class="link" href="https://www.usj.co.jp/web/ko/kr/tickets/lineup" target="_blank" rel="noopener">USJ 공식 티켓·익스프레스 패스 보기 ↗</a>','Universal Studios Japan'],
-['pin','② 아마노하시다테 · 이네후나야','교토 북부 프라이빗 일일 차량 투어<br>09:00 호텔 픽업 → 18:00 호텔 복귀 예정<br>한국어 가이드 · 점심 및 입장료 별도<br><a class="link" href="https://experiences.myrealtrip.com/products/4447894" target="_blank" rel="noopener">마이리얼트립에서 일정·인원별 요금 보기 ↗</a>'],
+rakuTour,
 parksVisit,parksDinner,
 ['moon','21:00 2차 · 토리키조쿠 도톤보리 나카자점','<b>2월 23일(화) · 성인 7명 · 일반 테이블석</b><br>나카자 쿠이다오레 빌딩 2층<br><a class="booking" href="https://booking.ebica.jp/webrsv/search/e014049901/21929?affiid=line1&amp;isfixshop=true" target="_blank" rel="noopener">일반석 예약하기 ↗</a><br>예약 화면에서 2/23 · 21:00 · 大人7名을 선택하세요.<br>テーブル → 席のみ(2時間制) · 좌석만 2시간 예약<br>7명이 한 테이블에 앉으려면 매장에 따로 요청하세요.<div class="pair"><a href="https://nakaza-cuidaore.com/wp/wp-content/uploads/2024/12/f03c3fb28c06218ef043fd4ca0c32356.jpg" target="_blank" rel="noreferrer"><img referrerpolicy="no-referrer" src="https://nakaza-cuidaore.com/wp/wp-content/uploads/2024/12/f03c3fb28c06218ef043fd4ca0c32356.jpg" alt="토리키조쿠 도톤보리 나카자점 매장 내부"><span>매장 내부 ↗</span></a><a href="https://nakaza-cuidaore.com/wp/wp-content/uploads/2024/12/67a3bd136d7ae6729c6a1a37f203cba1.jpg" target="_blank" rel="noreferrer"><img referrerpolicy="no-referrer" src="https://nakaza-cuidaore.com/wp/wp-content/uploads/2024/12/67a3bd136d7ae6729c6a1a37f203cba1.jpg" alt="토리키조쿠 도톤보리 나카자점 대표 메뉴 · 닭꼬치"><span>대표 메뉴 · 닭꼬치 ↗</span></a></div><a class="link" href="https://map.torikizoku.co.jp/detail/352/" target="_blank" rel="noopener">매장 안내 ↗</a> ','鳥貴族 道頓堀中座店 大阪市中央区道頓堀1-7-21 2F',directions('난바 파크스 → 토리키조쿠 도보 길찾기',parks,'鳥貴族 道頓堀中座店 大阪市中央区道頓堀1-7-21 2F')]]]
 plans.push(['07:00 호텔 출발 · 부산으로 돌아가는 날',
