@@ -25,7 +25,17 @@ header{background:#bce4eb;border-radius:24px;position:relative;overflow:hidden;h
 .delay [lang=ja]{word-break:normal;background:white;padding:10px;border-radius:8px;color:#182f45}
 .delay a{display:block;margin-top:9px;color:#146869;font-weight:700}
 .item{min-width:0} .dinnerOptions{margin-top:20px;border-top:1px solid #e2e1d9;padding-top:16px}.dinnerOptions h4{margin:0;font-size:18px}.dinnerOptions h4 svg{color:#db482a;margin-right:7px}.dinnerOptions .place{display:block;padding:12px 14px;border-radius:12px;background:#fff6ee;margin-top:9px;word-break:keep-all}.dinnerOptions strong{display:block;font-size:16px}.dinnerOptions span{color:#a44326;font-size:13px}.dinnerOptions small{font-weight:400;font-size:13px}.dinnerOptions .place:hover{background:#ffecdd}
-.dinnerOptions .place{display:block}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:9px 0 17px}.pair a{display:block;min-width:0}.pair img{display:block;width:100%;aspect-ratio:1.42;object-fit:cover;border-radius:10px}.pair img[alt$="우설 정식"]{object-position:center top}.pair span{display:block;font-size:13px;color:#536171;margin-top:4px;text-align:center}.pair a:hover span{color:#db482a}.lunchLinks{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:4px}.lunchLinks a{white-space:nowrap}</style>
+.dinnerOptions .place{display:block}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:9px 0 17px}.pair a{display:block;min-width:0}.pair img{display:block;width:100%;aspect-ratio:1.42;object-fit:cover;border-radius:10px}.pair img[alt$="우설 정식"]{object-position:center top}.pair span{display:block;font-size:13px;color:#536171;margin-top:4px;text-align:center}.pair a:hover span{color:#db482a}.lunchLinks{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:4px}.lunchLinks a{white-space:nowrap}
+.uraraMenu{margin-top:12px;background:#fff;border-radius:10px;font-size:14px;line-height:1.55;color:#20384a}
+.uraraMenu summary{padding:12px;color:#146869;cursor:pointer;font-weight:750}
+.uraraMenu[open] summary{border-bottom:1px solid #d7e7e6}
+.uraraMenu table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px;text-align:center}
+.uraraMenu th,.uraraMenu td{padding:7px 2px;border-bottom:1px solid #edf0ef;vertical-align:middle}
+.uraraMenu thead,.uraraMenu tfoot{background:#edf7f5;color:#155c59;font-weight:700}
+.uraraMenu section{padding:10px 12px;font-size:13px}
+.uraraMenu a{display:inline-block;color:#146869;font-weight:700;padding:7px 0;text-decoration:underline;text-underline-offset:3px}
+.uraraMenu .review{display:block;margin-top:6px;padding:10px;background:#146869;color:white;text-align:center;border-radius:8px;text-decoration:none}
+</style>
 <nav><b>OSAKA TRIP</b><div class="row"><a href="#plan">여행 일정</a><a href="#prep">필수 항목</a><a href="#info">항공 · 숙소</a></div></nav>
 <main><header><svg aria-hidden="true" class="art" viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -195,10 +205,29 @@ const lunchOptions=`<section class="dinnerOptions" aria-label="2일차 점심">
 <div class="place">
 <span>2순위 · 스시 오마카세</span>
 <strong>스시 우라라 (難波 すし麗)</strong>
-<small>난바역 도보 2분 · 난바 3-4-13, 6층<br>평일 점심 13품 · 1인 6,600엔(서비스료 10% 포함)<br>8인용 개인룸(完全個室) 예약 가능 여부 확인<br>코스는 약 90분으로 잡고 덴덴타운은 14시 이후로 조정해요.</small>
+<small>난바역 도보 2분 · 난바 3-4-13, 6층<br>점심 기본 6,600엔 · 상 9,900엔 (서비스료 포함)<br>8인용 개인룸(完全個室) 예약 가능 여부 확인</small>
 <div class="lunchLinks">${map('難波 すし麗 大阪市中央区難波3-4-13 味わいばしビル 6F-1A')}
 <a class="link" href="https://tabelog.com/osaka/A2701/A270202/27147132/table/" target="_blank" rel="noopener">개인룸 확인 · 예약 ↗</a>
-<a class="link" href="https://tabelog.com/osaka/A2701/A270202/27147132/party/270576799" target="_blank" rel="noopener">점심 코스 예약 ↗</a></div>
+<a class="link" href="https://tabelog.com/osaka/A2701/A270202/27147132/party/270576799" target="_blank" rel="noopener">기본 코스 예약 ↗</a></div>
+<details class="uraraMenu">
+<summary>기본·상 코스 비교와 방문 후기</summary>
+<table aria-label="스시 우라라 점심 오마카세 비교">
+<thead><tr><th scope="col">점심</th><th scope="col">기본 · 평일</th><th scope="col">상(上)</th></tr></thead>
+<tbody>
+<tr><th scope="row">구성</th><td>13품</td><td>16품</td></tr>
+<tr><th scope="row">시간</th><td>60분</td><td>90분</td></tr>
+<tr><th scope="row">초밥</th><td>4 + 4피스</td><td>5 + 5피스</td></tr>
+<tr><th scope="row">미니덮밥</th><td>없음</td><td>연어알</td></tr>
+<tr><th scope="row">마키</th><td>고추냉이</td><td>참치 뱃살<br>· 단무지</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">1인</th><td>6,600엔</td><td>9,900엔</td></tr>
+<tr><th scope="row">7명 합계</th><td>46,200엔</td><td>69,300엔</td></tr></tfoot>
+</table>
+<section>두 코스 모두 전채로 시작해요. 초밥을 두 번에 나눠 내고 중간에 계란찜이 나와요. 마키와 계란구이, 절임무, 된장국을 먹고 아이스크림으로 마무리해요.<br><br>서비스료 10% 포함 · 타베로그 기준<br>재료는 계절에 따라 달라질 수 있어요. 상 코스는 12시 30분에 시작하면 14시쯤 끝나요.<br>
+<a href="https://tabelog.com/osaka/A2701/A270202/27147132/party/282342137" target="_blank" rel="noopener">상 코스 상세 · 예약 ↗</a>
+<a class="review" href="https://ryoko-eito-life.com/urara/" target="_blank" rel="noopener">상 코스 실제 방문 사진 후기 ↗</a>
+후기에서 ‘アラカルト追加’ 아래의 오도로와 우니 등은 따로 주문한 메뉴예요.</section>
+</details>
 </div></section>`
 const dinnerOptions=`<section class="dinnerOptions" aria-label="2일차 저녁">
 <h4>${icon('food')}19:00 저녁 <small style="display:inline">예상 시간</small></h4>
