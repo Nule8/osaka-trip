@@ -19,6 +19,11 @@ header{background:#bce4eb;border-radius:24px;position:relative;overflow:hidden;h
 .item .booking{display:inline-block;background:#146869;color:white;border-radius:10px;padding:8px 12px;margin:10px 0 2px}
 .hotel,.item,.stayFacts{overflow-wrap:anywhere;word-break:keep-all}
 #roomPic{object-fit:cover}
+.delay{margin-top:12px;background:#fff3e8;color:#75391b;border-radius:12px;padding:12px 14px;font-size:14px}
+.delay summary{cursor:pointer;font-weight:700}
+.delay p{color:#634431;margin-top:9px}
+.delay [lang=ja]{word-break:normal;background:white;padding:10px;border-radius:8px;color:#182f45}
+.delay a{display:block;margin-top:9px;color:#146869;font-weight:700}
 .item{min-width:0} .dinnerOptions{margin-top:20px;border-top:1px solid #e2e1d9;padding-top:16px}.dinnerOptions h4{margin:0;font-size:18px}.dinnerOptions h4 svg{color:#db482a;margin-right:7px}.dinnerOptions .place{display:block;padding:12px 14px;border-radius:12px;background:#fff6ee;margin-top:9px;word-break:keep-all}.dinnerOptions strong{display:block;font-size:16px}.dinnerOptions span{color:#a44326;font-size:13px}.dinnerOptions small{font-weight:400;font-size:13px}.dinnerOptions .place:hover{background:#ffecdd}
 .dinnerOptions .place{display:block}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:9px 0 17px}.pair a{display:block;min-width:0}.pair img{display:block;width:100%;aspect-ratio:1.42;object-fit:cover;border-radius:10px}.pair img[alt$="우설 정식"]{object-position:center top}.pair span{display:block;font-size:13px;color:#536171;margin-top:4px;text-align:center}.pair a:hover span{color:#db482a}</style>
 <nav><b>OSAKA TRIP</b><div class="row"><a href="#plan">여행 일정</a><a href="#prep">필수 항목</a><a href="#info">항공 · 숙소</a></div></nav>
@@ -100,17 +105,27 @@ get('stay').insertAdjacentHTML('beforeend','<div class="stop"><b>연박 중 수�
 const walk=(name,place)=>map(place).replace('지도 보기',name)
 const dinner=['food','저녁 식사','<b>카무쿠라 난바점</b><br>배추와 돼지고기를 넣은 오이시이 라멘<br>예약 불가 · 자리가 부족하면 따로 앉기<br><a class="link" href="https://tabelog.com/kr/osaka/A2701/A270202/27125303/" target="_blank" rel="noopener">타베로그 ↗</a><div class="pair"><a href="https://tblg.k-img.com/restaurant/images/Rvw/341123/640x640_rect_5c3ebc561e8ee99db787d1540c289dc0.jpg" target="_blank" rel="noreferrer"><img referrerpolicy="no-referrer" src="https://tblg.k-img.com/restaurant/images/Rvw/341123/640x640_rect_5c3ebc561e8ee99db787d1540c289dc0.jpg" alt="카무쿠라 난바점 매장 외관"><span>매장 외관 ↗</span></a><a href="https://tblg.k-img.com/restaurant/images/Rvw/341123/640x640_rect_9bc0459288852f07ad022e3eba874040.jpg" target="_blank" rel="noreferrer"><img referrerpolicy="no-referrer" src="https://tblg.k-img.com/restaurant/images/Rvw/341123/640x640_rect_9bc0459288852f07ad022e3eba874040.jpg" alt="카무쿠라 난바점 반숙 달걀 라멘"><span>반숙 달걀 라멘 ↗</span></a></div>','どうとんぼり神座 なんば店 大阪市中央区難波3-2-15']
 const trainLink='<a class="link" href="https://www.nankai.co.jp/kr_railway/access-timetable" target="_blank" rel="noopener">난카이 시간표 확인 ↗</a>'
+const delayGuide=`<details class="delay">
+<summary>18시 이후 열차라면 · 식당 연락 방법</summary>
+<p>19:45에 예약했다면 출발 전에 도착 예상 시간을 확인해요. 늦을 것 같으면 바로 전화해서 20:15로 옮길 수 있는지 물어보세요.</p>
+<a href="tel:+81667328490">교토 카츠규 난바역전점 전화하기<br>06-6732-8490 ↗</a>
+<p>전화할 때 ○○에 예약자 이름을 넣어 말하세요.</p>
+<p lang="ja">本日19時45分に7名で予約している○○です。到着が遅れそうです。20時15分に変更できますか？</p>
+<p>호텔 프런트에 대신 전화해 달라고 할 때는 이 문장을 보여주세요.</p>
+<p lang="ja">牛カツ京都勝牛なんば駅前店に本日19時45分から7名で予約しています。20時15分に変更できるか、お店に電話していただけますか？</p>
+<p>매장에서 변경을 확인해 주면 20:15에 저녁을 먹고 21:15에 도톤보리를 산책해요. 자유시간은 21:55부터예요.</p>
+</details>`
 const plans=[['난바에서 규카츠 먹고 도톤보리 산책',
 ['group','11:50 김해공항 집합','국제선 이스타항공 카운터 앞에서 만나 짐을 부치고 출국 수속하기'],
 ['plane','14:20 부산 출발','이스타항공 · 비행시간 1시간 30분'],
 ['bag','15:50 간사이공항 도착','정시 도착 기준으로 비행기에서 내려 입국 심사, 짐 찾기, 세관 통과까지 60~90분을 잡았어요.'],
 ['group','16:50~17:20 입국장 집합','세관을 나와 도착 로비에서 일곱 명이 모여요. 난카이 간사이공항역까지 이동하고 표를 사는 데 15~20분 정도 잡아요.'],
-['pin','17:39 난카이 공항급행 탑승 목표','난바까지 약 45분이에요. 일찍 모이면 17:26, 늦어지면 17:56 열차를 이용해요. 주말 시간표 기준이라 당일 전광판을 확인해요.'+trainLink],
+['pin','17:39 난카이 공항급행 탑승 목표','난바까지 약 45분이에요. 일찍 모이면 17:26, 늦어지면 17:56 열차를 이용해요. 주말 시간표 기준이라 당일 전광판을 확인해요.'+trainLink, null, delayGuide],
 ['pin','18:25쯤 난카이 난바역 도착','짐을 들고 호텔까지 천천히 걸어서 약 15~20분.'+directions('난바역 → 숙소 도보 길찾기','Nankai Namba Station Osaka',hotelMap)],
 ['hotel','18:45 체크인 & 짐 정리',hotel+'<br>두 방에 짐을 풀고 잠깐 쉬어요. 17:56 열차를 탔다면 19시쯤 도착하니 짐만 먼저 놓고 출발해요.',hotelMap],
 ['pin','19:15 숙소 출발','교토 카츠규 난바역전점까지 걸어서 약 15~20분. 일곱 명 모두 로비에서 만나요.'+directions('숙소 → 규카츠집 도보 길찾기',hotelMap,restaurant)],
 ['food','19:45 저녁 · 교토 카츠규 난바역전점',
- '미후네 난바 빌딩 1층 · 등심 규카츠 정식<br>7명 테이블석 예약 예정 · 이용 시간 1시간<br>한 테이블이 어려우면 바로 옆 자리로 요청해요.<br>예약 후 도착이 늦어질 땐 미리 <a href="tel:+81667328490">매장에 전화하기 ↗</a><br>'+
+ '미후네 난바 빌딩 1층 · 등심 규카츠 정식<br>7명 테이블석 예약 예정 · 이용 시간 1시간<br>한 테이블이 어려우면 바로 옆 자리로 요청해요.<br>예약 시각부터 15분간 연락이 닿지 않으면 취소될 수 있어요. 늦기 전에 <a href="tel:+81667328490">매장에 전화하기 ↗</a><br>'+
  '<a class="booking" href="https://www.tablecheck.com/ko/shops/gyukatsu-kyotokatsugyu-nambaekimae/reserve?num_people=7&amp;start_date=2027-02-21" target="_blank" rel="noopener">TableCheck · 7명 예약하기 ↗</a>'+
  '<a href="https://gyukatsu-kyotokatsugyu.com/store/nambaekimae" target="_blank" rel="noreferrer"><img src="https://nakaza-cuidaore.com/wp/wp-content/uploads/2024/12/f791d19b7b2e1e0ad58c904890e2b1dd.jpg" referrerpolicy="no-referrer" alt="교토 카츠규 등심 규카츠 정식 예시" style="display:block;width:100%;border-radius:10px;margin-top:12px"></a>'+
  '<a class="credit" href="https://gyukatsu-kyotokatsugyu.com/store/nambaekimae" target="_blank" rel="noopener">규카츠 정식 예시 · 난바역전점 공식 안내 ↗</a>'+
@@ -149,7 +164,7 @@ plans.push(['부산으로 돌아가는 날',
 ['plane','10:50 오사카 출발','간사이공항 → 김해공항 · 이스타항공'],
 ['bag','12:20 부산 도착','입국 심사 후 짐 찾고 해산']])
 const tabs=document.querySelector('.tabs')
-function timeline(items){return '<ol class="timeline">'+items.map(([k,t,s,q])=>'<li><div class="circle">'+icon(k)+'</div><div class="item"><b>'+t+'</b>'+(s.endsWith('미정')?'<em>'+s+'</em>':'<div><small>'+s+'</small></div>')+(q?map(q):'')+'</div></li>').join('')+'</ol>'}
+function timeline(items){return '<ol class="timeline">'+items.map(([k,t,s,q,extra])=>'<li><div class="circle">'+icon(k)+'</div><div class="item"><b>'+t+'</b>'+(s.endsWith('미정')?'<em>'+s+'</em>':'<div><small>'+s+'</small></div>')+(q?map(q):'')+(extra||'')+'</div></li>').join('')+'</ol>'}
 const lunchOptions='<section class="dinnerOptions" aria-label="2일차 점심"><h4>'+icon('food')+'12:30 점심 · 초밥 <small style="display:inline">예상 시간</small></h4><p>회전초밥 두 곳과 로쿠센 중 한 곳을 골라요.</p><div class="place">'+walk('대기수산 난바 다카시마야점','大起水産回転寿司 なんば高島屋店 大阪市中央区難波5丁目1-18 高島屋大阪店 9階')+'다카시마야 오사카점 9층 · 난바 다이닝 메종<a class="link" href="https://shop.daiki-suisan.co.jp/detail/sushi-45/" target="_blank" rel="noopener">대기수산 매장 안내 ↗</a></div><div class="pair"><a href="https://tblg.k-img.com/restaurant/images/Rvw/335052/640x640_rect_670fbfd6d62a464b5f3cd5f1dd1b45cb.jpg" target="_blank" rel="noreferrer"><img referrerpolicy="no-referrer" src="https://tblg.k-img.com/restaurant/images/Rvw/335052/640x640_rect_670fbfd6d62a464b5f3cd5f1dd1b45cb.jpg" alt="대기수산 난바 다카시마야점 매장 외관"><span>매장 외관 ↗</span></a><a href="https://tblg.k-img.com/restaurant/images/Rvw/370184/a529a408cd4baa4e4984951aba83bcde.jpg" target="_blank" rel="noreferrer"><img referrerpolicy="no-referrer" src="https://tblg.k-img.com/restaurant/images/Rvw/370184/a529a408cd4baa4e4984951aba83bcde.jpg" alt="대기수산 난바 다카시마야점 초밥 메뉴"><span>초밥 메뉴 ↗</span></a></div><div class="place">'+walk('스시로 센니치마에점','スシロー 千日前店 大阪市中央区難波千日前12-7 YES NAMBAビル 4F')+'YES 난바 빌딩 4층 · 난카이 난바역에서 도보 2분<a class="link" href="https://www.akindo-sushiro.co.jp/shop/detail.php?id=2813" target="_blank" rel="noopener">스시로 매장 안내 ↗</a></div><div class="pair"><a href="https://tblg.k-img.com/restaurant/images/Rvw/366169/640x640_rect_504d9fc51161a8351429b5fc9b8bf46b.jpg" target="_blank" rel="noreferrer"><img referrerpolicy="no-referrer" src="https://tblg.k-img.com/restaurant/images/Rvw/366169/640x640_rect_504d9fc51161a8351429b5fc9b8bf46b.jpg" alt="스시로 센니치마에점 매장 외관"><span>매장 외관 ↗</span></a><a href="https://tblg.k-img.com/restaurant/images/Rvw/348389/640x640_rect_f509102fd56951117487fc2464b074e4.jpg" target="_blank" rel="noreferrer"><img referrerpolicy="no-referrer" src="https://tblg.k-img.com/restaurant/images/Rvw/348389/640x640_rect_f509102fd56951117487fc2464b074e4.jpg" alt="스시로 센니치마에점 초밥 메뉴"><span>초밥 메뉴 ↗</span></a></div><div class="place"><a class="link" href="https://share.google/5rTU53aKaYaRcVipq" target="_blank" rel="noopener">로쿠센 스시 쓰텐카쿠 본점 ↗</a>신세카이 · 쓰텐카쿠 바로 앞<br>런치 11:30~14:00 · 모둠 초밥 정식<a class="link" href="https://tabelog.com/kr/osaka/A2701/A270206/27004322/" target="_blank" rel="noopener">타베로그 ↗</a></div><div class="pair"><a href="https://tblg.k-img.com/restaurant/images/Rvw/185576/640x640_rect_192a95a7753264f86dd87dd4d9b08e03.jpg" target="_blank" rel="noreferrer"><img referrerpolicy="no-referrer" src="https://tblg.k-img.com/restaurant/images/Rvw/185576/640x640_rect_192a95a7753264f86dd87dd4d9b08e03.jpg" alt="로쿠센 스시 매장 내부"><span>매장 내부 ↗</span></a><a href="https://tblg.k-img.com/restaurant/images/Rvw/138111/640x640_rect_138111885.jpg" target="_blank" rel="noreferrer"><img referrerpolicy="no-referrer" src="https://tblg.k-img.com/restaurant/images/Rvw/138111/640x640_rect_138111885.jpg" alt="로쿠센 스시 모둠 초밥 정식"><span>모둠 초밥 정식 ↗</span></a></div></section>'
 const dinnerOptions=`<section class="dinnerOptions" aria-label="2일차 저녁">
 <h4>${icon('food')}19:00 저녁 <small style="display:inline">예상 시간</small></h4>
