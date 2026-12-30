@@ -114,7 +114,7 @@ roomPhoto(0)
 get('stay').insertAdjacentHTML('beforeend','<div class="stop"><b>연박 중 수건과 청소</b><p>수건 교체와 쓰레기 수거는 프런트에 요청해요. 객실 청소는 유료이며 전날 저녁 8시까지 신청해요.</p><a class="credit" href="https://www.ikyu.com/00051286/11008236/10188157/" target="_blank" rel="noopener">이용 안내 ↗</a></div>')
 const walk=(name,place)=>map(place).replace('지도 보기',name)
 const parks='なんばパークス 大阪市浪速区難波中2-10-70'
-const tower='通天閣 大阪市浪速区恵美須東1-18-6', lunch3='串かつ 横綱 通天閣店 大阪市浪速区恵美須東3-6-1'
+const tower='通天閣 大阪市浪速区恵美須東1-18-6', kyk='とんかつKYK 阪急三番街店', umehachi='梅八 阪急三番街店'
 const batting='梅田バッティングドーム 大阪', ice='グランフロント大阪 うめきた広場', sky='梅田スカイビル 空中庭園展望台'
 const metroRoute=(label,from,to)=>directions(label,from,to).replace('travelmode=walking','travelmode=transit')
 
@@ -187,13 +187,15 @@ const plans=[['난바에서 규카츠 먹고 도톤보리 산책',
 ['group','18:25 호텔 로비 집합','저녁을 먹으러 센니치마에로 걸어가요. 리키마루로 정하면 아무자 1000 건물 2층으로 올라가요.'+directions('호텔 → 리키마루',hotelMap,'焼肉力丸 千日前店 大阪市中央区千日前2-9-17')]],
 ['츠텐카쿠 → 우메다 → 난바 파크스',
 ['hotel','09:15 랜도르 호텔 출발','2월 23일(화) · 일본 공휴일<br>7명 모두 로비에서 만나 에비스초역을 지나 신세카이로 걸어가요. 이동은 15~20분 정도 잡아요.'+directions('호텔 → 츠텐카쿠',hotelMap,tower)],
-['ticket','09:40 츠텐카쿠 · 신세카이','츠텐카쿠를 배경으로 단체 사진을 찍고 10시쯤 일반 전망대에 올라가요. 내려오면 간판이 늘어선 신세카이 골목을 따라 점심 식당으로 이동해요.'+
+['ticket','09:40 츠텐카쿠 · 신세카이','츠텐카쿠를 배경으로 단체 사진을 찍고 10시쯤 일반 전망대에 올라가요. 내려오면 간판이 늘어선 신세카이 골목을 따라 도부쓰엔마에역 쪽으로 걸어가요.'+
  '<div class="stop"><b>전망대는 시간 지정제</b>일반 전망대는 09:00부터 열어요. 공휴일이라 원하는 시간대가 없으면 골목 산책과 사진 위주로 즐기고, 전망은 오후 우메다에서 봐요.<br><a class="link" href="https://tsutenkaku.co.jp/annai/" target="_blank" rel="noopener">운영시간 · 사전 예약 안내 ↗</a></div>',tower],
-['food','11:00 점심 · 신세카이 쿠시카츠','<b>추천 · 요코즈나 츠텐카쿠점</b><br>소고기·새우·연근 꼬치튀김을 먼저 골라 맛보고 더 주문해요. 일곱 명이 같이 앉을 테이블을 먼저 문의해요.<br>'+
- '<a class="link" href="https://www.4527.jp/shop/tsutenkaku/index.html" target="_blank" rel="noopener">매장과 메뉴 ↗</a>'+directions('츠텐카쿠 → 요코즈나',tower,lunch3),lunch3],
-['pin','12:10 도부쓰엔마에역 → 우메다역','식당에서 도부쓰엔마에역 5번 출구까지 도보 약 3분. 미도스지선 북행으로 환승 없이 이동해요.'+
- '<div class="stop"><b>빨간색 M 노선 · M22 → M16</b>열차에서 내리면 우메다역 북쪽 개찰구 밖에서 모여요. 나카자키초 방면으로 걸어 배팅돔부터 들러요.</div>'+
- metroRoute('식당 → 배팅돔 대중교통',lunch3,batting)],
+['pin','10:45 츠텐카쿠 → 우메다역','도부쓰엔마에역 1번 출입구까지 걸어서 약 6분. 미도스지선 북행을 타고 우메다역까지 환승 없이 이동해요.'+
+ '<div class="stop"><b>미도스지선 · M22 → M16</b>11:15쯤 우메다역 북쪽 개찰구 밖에서 만나 오른쪽 한큐 산반가이 남관 지하 2층으로 가요.</div>'+
+ metroRoute('츠텐카쿠 → 한큐 산반가이',tower,kyk)],
+['food','11:30 점심 · 우메다 돈카츠','두 곳 모두 한큐 산반가이 남관 지하 2층에 있어요. 현장에서 대기 시간을 물어보고 KYK 줄이 길면 우메하치로 가요.'+
+ '<div class="stop"><b>1순위 · 돈카츠 KYK 한큐 산반가이점</b>とんかつKYK · 72석 · 11:00~22:30<br><a class="link" href="https://www.h-sanbangai.com/shop/detail/167" target="_blank" rel="noopener">매장 안내 ↗</a>'+map(kyk)+'</div>'+
+ '<div class="stop"><b>2순위 · 우메하치 한큐 산반가이점</b>梅八 · 33석 · 11:00~22:00<br><a class="link" href="https://www.h-sanbangai.com/shop/detail/172" target="_blank" rel="noopener">매장 안내 ↗</a>'+map(umehachi)+'</div>'+
+ '12:30쯤 식사를 마치고 배팅돔까지 걸어가요.<br>'+directions('한큐 산반가이 → 배팅돔','阪急三番街 南館 大阪',batting)],
 ['group','13:00 우메다 배팅돔','7명이 한 번씩 20구에 도전해요. 14시에는 그랜드 프론트 오사카 쪽으로 출발해요.'+
  '<div class="stop"><b>실내 배팅 · 구속 70~150km/h</b>1회 500엔 · 3회 1,300엔 · 7회 2,200엔<br>12회 3,300엔 · 20회 5,000엔<br><a class="link" href="https://www.daitoyo.co.jp/business/amusement/batting/" target="_blank" rel="noopener">요금·영업시간 ↗</a></div>',batting],
 ['group','14:20 우메다 아이스링크 츠룬츠룬','<b>그랜드 프론트 오사카 · 우메키타 광장</b><br>오늘이 이번 시즌 마지막 날이에요. 15:50까지 스케이트를 즐기고, 타지 않는 사람은 그랜드 프론트에서 쇼핑하거나 카페에서 쉬어요.<br>'+
